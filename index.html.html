@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RichLand - Premium Fashion Collections</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0a0a0a;
+            --primary-gold: #d4af37;
+            --accent-gold: #f4d03f;
+            --text-light: #ffffff;
+            --text-muted: #999999;
+            --bg-dark: #1a1a1a;
+            --bg-darker: #0d0d0d;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* Navigation Bar */
+        .navbar-custom {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            transition: var(--transition-smooth);
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .navbar-custom.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FDB931, #FFD700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 5px;
+            transition: var(--transition-smooth);
+            position: relative;
+            text-transform: uppercase;
+            font-style: italic;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--accent-gold));
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        .navbar-brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            margin: 0 1.5rem;
+            padding: 0.5rem 0 !important;
+            position: relative;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            background: rgba(26, 26, 26, 0.98);
+            border: 1px solid var(--primary-gold);
+            border-radius: 0;
+            margin-top: 1rem;
+            padding: 1rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 0.3s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            color: var(--text-light);
+            padding: 0.8rem 2rem;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .dropdown-item::before {
+            content: '→';
+            position: absolute;
+            left: 1rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            color: var(--primary-gold);
+        }
+
+        .dropdown-item:hover::before {
+            opacity: 1;
+            left: 0.8rem;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            padding-left: 2.5rem;
+        }
+
+        /* Navbar Icons */
+        .navbar-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary-gold);
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Search Modal */
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .search-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 2rem 4rem 2rem 2rem;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--primary-gold);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-close {
+            position: absolute;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            color: var(--primary-gold);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .search-close:hover {
+            color: var(--accent-gold);
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .search-suggestions {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .search-tag {
+            padding: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--primary-gold);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 1px;
+        }
+
+        .search-tag:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-image-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .hero-center-image {
+            width: 50%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 30px 100px rgba(212, 175, 55, 0.3);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            opacity: 0.6;
+            animation: heroImageFloat 8s ease-in-out infinite;
+            filter: brightness(0.8);
+        }
+
+        @keyframes heroImageFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                box-shadow: 0 30px 100px rgba(212, 175, 55, 0.3);
+            }
+            50% { 
+                transform: translateY(-20px) scale(1.02);
+                box-shadow: 0 40px 120px rgba(212, 175, 55, 0.5);
+            }
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(244, 208, 63, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="%23d4af37" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+            animation: gridMove 40s linear infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(2deg); }
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite ease-in-out;
+            opacity: 0.4;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.4; }
+            50% { 
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0.6;
+            }
+            90% { opacity: 0.4; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FDB931 25%, #FFD700 50%, #FFED4E 75%, #FFD700 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: 20px;
+            animation: shimmerLuxury 6s ease-in-out infinite, titleFloat 6s ease-in-out infinite;
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.5);
+            position: relative;
+            text-transform: uppercase;
+            font-style: italic;
+            transform: skewY(-2deg);
+        }
+
+        .hero-title::before {
+            content: 'RICHLAND';
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #FFD700, #FDB931, #FFED4E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(30px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            animation: haloGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmerLuxury {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: brightness(1) drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+            }
+            25% {
+                filter: brightness(1.3) drop-shadow(0 0 50px rgba(255, 215, 0, 1));
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: brightness(1.5) drop-shadow(0 0 60px rgba(255, 237, 78, 1));
+            }
+            75% {
+                filter: brightness(1.3) drop-shadow(0 0 50px rgba(255, 215, 0, 1));
+            }
+        }
+
+        @keyframes haloGlow {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: brightness(1);
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: brightness(1.4) drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+            }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1.5s ease 0.3s both;
+        }
+
+        .btn-custom {
+            padding: 1rem 3rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border: 2px solid var(--primary-gold);
+            background: transparent;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1.8s ease 0.6s both;
+        }
+
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gold);
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .btn-custom::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-custom:hover::before {
+            left: 0;
+        }
+
+        .btn-custom:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-custom:hover {
+            color: var(--primary-dark);
+            border-color: var(--primary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-custom:active {
+            transform: translateY(-1px);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 8rem 0;
+            background: var(--bg-dark);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold), var(--primary-gold));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            position: relative;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            animation: lineExpand 2s ease-in-out infinite;
+        }
+
+        @keyframes lineExpand {
+            0%, 100% { width: 100px; opacity: 0.5; }
+            50% { width: 200px; opacity: 1; }
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 5rem;
+        }
+
+        .category-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 0;
+            transition: var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUpCard 0.8s ease forwards;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.3s; }
+        .category-card:nth-child(3) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUpCard {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7), rgba(26, 26, 26, 0.4));
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .category-card:hover::before {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(244, 208, 63, 0.2));
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            z-index: 2;
+            transform: translateY(0);
+            transition: var(--transition-smooth);
+        }
+
+        .category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .category-link {
+            color: var(--primary-gold);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: var(--transition-smooth);
+        }
+
+        .category-card:hover .category-link {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Featured Products */
+        .products-section {
+            padding: 8rem 0;
+            background: var(--primary-dark);
+        }
+
+        .product-card {
+            background: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3), 0 0 50px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-gold), var(--accent-gold), var(--primary-gold));
+            background-size: 400% 400%;
+            border-radius: inherit;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.5s;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            color: var(--primary-dark);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 1;
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+            animation: badgePulse 2s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+            }
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .overlay-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary-gold);
+            background: transparent;
+            color: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overlay-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .overlay-btn:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .overlay-btn:hover {
+            color: var(--primary-dark);
+            transform: scale(1.15) rotate(360deg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+
+        .overlay-btn i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 1px;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .newsletter-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .newsletter-btn {
+            padding: 1.2rem 3rem;
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            border: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            letter-spacing: 1px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-gold);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .developer-info {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1000;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .category-card {
+                height: 350px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-input" placeholder="Search for products..." id="searchInput">
+                <i class="fas fa-times search-close" id="closeSearch"></i>
+            </div>
+            <div class="search-suggestions">
+                <div class="search-tag">Men's Suits</div>
+                <div class="search-tag">Women's Dresses</div>
+                <div class="search-tag">Kids Wear</div>
+                <div class="search-tag">Accessories</div>
+                <div class="search-tag">New Arrivals</div>
+                <div class="search-tag">Sale Items</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">RICHLAND</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: var(--primary-gold);">
+                <span style="color: var(--primary-gold);"><i class="fas fa-bars"></i></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#mens" role="button" data-bs-toggle="dropdown">
+                            Men's
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#mens">All Men's</a></li>
+                            <li><a class="dropdown-item" href="#mens">Shirts</a></li>
+                            <li><a class="dropdown-item" href="#mens">Pants</a></li>
+                            <li><a class="dropdown-item" href="#mens">Suits</a></li>
+                            <li><a class="dropdown-item" href="#mens">Jackets</a></li>
+                            <li><a class="dropdown-item" href="#mens">Accessories</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#womens" role="button" data-bs-toggle="dropdown">
+                            Women's
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#womens">All Women's</a></li>
+                            <li><a class="dropdown-item" href="#womens">Dresses</a></li>
+                            <li><a class="dropdown-item" href="#womens">Tops</a></li>
+                            <li><a class="dropdown-item" href="#womens">Bottoms</a></li>
+                            <li><a class="dropdown-item" href="#womens">Outerwear</a></li>
+                            <li><a class="dropdown-item" href="#womens">Accessories</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#kids" role="button" data-bs-toggle="dropdown">
+                            Kids
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#kids">All Kids</a></li>
+                            <li><a class="dropdown-item" href="#kids">Boys</a></li>
+                            <li><a class="dropdown-item" href="#kids">Girls</a></li>
+                            <li><a class="dropdown-item" href="#kids">Toddlers</a></li>
+                            <li><a class="dropdown-item" href="#kids">Accessories</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="navbar-icons">
+                    <a href="#" class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></a>
+                    <a href="#" class="icon-btn"><i class="fas fa-user"></i></a>
+                    <a href="#" class="icon-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+        </div>
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" alt="Luxury Fashion" class="hero-center-image">
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">RICHLAND</h1>
+            <p class="hero-subtitle">Elevate Your Style, Define Your Elegance</p>
+            <button class="btn btn-custom" onclick="document.querySelector('#categories').scrollIntoView({behavior: 'smooth'})">Explore Collections</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Shop By Category</h2>
+            <p class="section-subtitle">Discover our curated collections for every occasion</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800&q=80" alt="Men's Collection" class="category-image">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Men's</h3>
+                            <a href="#mens" class="category-link">
+                                Explore Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&q=80" alt="Women's Collection" class="category-image">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Women's</h3>
+                            <a href="#womens" class="category-link">
+                                Explore Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=800&q=80" alt="Kids Collection" class="category-image">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Kids</h3>
+                            <a href="#kids" class="category-link">
+                                Explore Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Handpicked selections from our latest collection</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80" alt="Luxury Suit" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Luxury Tailored Suit</h4>
+                            <p class="product-category">Men's Formal</p>
+                            <p class="product-price">₹74,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" alt="Evening Gown" class="product-image">
+                            <span class="product-badge">SALE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Silk Evening Gown</h4>
+                            <p class="product-category">Women's Evening</p>
+                            <p class="product-price">₹1,08,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" alt="Blazer" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Premium Blazer</h4>
+                            <p class="product-category">Men's Casual</p>
+                            <p class="product-price">₹45,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80" alt="Kids Outfit" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Kids Set</h4>
+                            <p class="product-category">Kids Casual</p>
+                            <p class="product-price">₹16,999</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Collection Section -->
+    <section id="mens" class="products-section" style="background: var(--primary-dark);">
+        <div class="container">
+            <h2 class="section-title">Men's Collection</h2>
+            <p class="section-subtitle">Sophisticated styles for the modern gentleman</p>
+            
+            <div class="row">
+                <!-- Shirts -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=600&q=80" alt="Men's Shirt" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Classic Oxford Shirt</h4>
+                            <p class="product-category">Men's Shirts</p>
+                            <p class="product-price">₹10,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80" alt="Dress Shirt" class="product-image">
+                            <span class="product-badge">TRENDING</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Premium Dress Shirt</h4>
+                            <p class="product-category">Men's Shirts</p>
+                            <p class="product-price">₹14,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pants -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1473691955023-da1c49c95c78?w=600&q=80" alt="Men's Trousers" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Tailored Trousers</h4>
+                            <p class="product-category">Men's Pants</p>
+                            <p class="product-price">₹16,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1624378515195-6bbdb73dff1a?w=600&q=80" alt="Chinos" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Slim Fit Chinos</h4>
+                            <p class="product-category">Men's Pants</p>
+                            <p class="product-price">₹12,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suits -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Business Suit" class="product-image">
+                            <span class="product-badge">EXCLUSIVE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Executive Suit</h4>
+                            <p class="product-category">Men's Suits</p>
+                            <p class="product-price">₹89,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80" alt="Wedding Suit" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Wedding Tuxedo</h4>
+                            <p class="product-category">Men's Suits</p>
+                            <p class="product-price">₹1,24,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Jackets -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Men's Jacket" class="product-image">
+                            <span class="product-badge">TRENDING</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Leather Jacket</h4>
+                            <p class="product-category">Men's Jackets</p>
+                            <p class="product-price">₹62,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Bomber Jacket" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Bomber</h4>
+                            <p class="product-category">Men's Jackets</p>
+                            <p class="product-price">₹38,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessories -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1598032895397-b9f0ea944d5b?w=600&q=80" alt="Men's Watch" class="product-image">
+                            <span class="product-badge">EXCLUSIVE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Luxury Timepiece</h4>
+                            <p class="product-category">Men's Accessories</p>
+                            <p class="product-price">₹2,08,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Wallet" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Leather Wallet</h4>
+                            <p class="product-category">Men's Accessories</p>
+                            <p class="product-price">₹8,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=600&q=80" alt="Belt" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Belt</h4>
+                            <p class="product-category">Men's Accessories</p>
+                            <p class="product-price">₹12,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80" alt="Sunglasses" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Aviator Sunglasses</h4>
+                            <p class="product-category">Men's Accessories</p>
+                            <p class="product-price">₹18,999</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Collection Section -->
+    <section id="womens" class="products-section" style="background: var(--bg-dark);">
+        <div class="container">
+            <h2 class="section-title">Women's Collection</h2>
+            <p class="section-subtitle">Elegant fashion for the discerning woman</p>
+            
+            <div class="row">
+                <!-- Dresses -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&q=80" alt="Women's Dress" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Cocktail Dress</h4>
+                            <p class="product-category">Women's Dresses</p>
+                            <p class="product-price">₹37,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80" alt="Maxi Dress" class="product-image">
+                            <span class="product-badge">TRENDING</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Maxi Dress</h4>
+                            <p class="product-category">Women's Dresses</p>
+                            <p class="product-price">₹42,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tops -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1564257577-33ffc45c5144?w=600&q=80" alt="Blouse" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Silk Blouse</h4>
+                            <p class="product-category">Women's Tops</p>
+                            <p class="product-price">₹18,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80" alt="Crop Top" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Crop Top</h4>
+                            <p class="product-category">Women's Tops</p>
+                            <p class="product-price">₹12,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottoms -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=80" alt="Palazzo" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Wide Leg Palazzo</h4>
+                            <p class="product-category">Women's Bottoms</p>
+                            <p class="product-price">₹15,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80" alt="Skirt" class="product-image">
+                            <span class="product-badge">SALE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Pleated Midi Skirt</h4>
+                            <p class="product-category">Women's Bottoms</p>
+                            <p class="product-price">₹13,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outerwear -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80" alt="Women's Blazer" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Designer Blazer</h4>
+                            <p class="product-category">Women's Outerwear</p>
+                            <p class="product-price">₹49,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1548882632-36ebbdeb3f0d?w=600&q=80" alt="Coat" class="product-image">
+                            <span class="product-badge">EXCLUSIVE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Trench Coat</h4>
+                            <p class="product-category">Women's Outerwear</p>
+                            <p class="product-price">₹67,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessories -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=600&q=80" alt="Women's Handbag" class="product-image">
+                            <span class="product-badge">TRENDING</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Luxury Handbag</h4>
+                            <p class="product-category">Women's Accessories</p>
+                            <p class="product-price">₹74,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?w=600&q=80" alt="Women's Heels" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Stiletto Heels</h4>
+                            <p class="product-category">Women's Accessories</p>
+                            <p class="product-price">₹29,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Jewelry" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Diamond Necklace</h4>
+                            <p class="product-category">Women's Accessories</p>
+                            <p class="product-price">₹1,89,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=600&q=80" alt="Scarf" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Silk Scarf</h4>
+                            <p class="product-category">Women's Accessories</p>
+                            <p class="product-price">₹9,999</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Collection Section -->
+    <section id="kids" class="products-section" style="background: var(--primary-dark);">
+        <div class="container">
+            <h2 class="section-title">Kids Collection</h2>
+            <p class="section-subtitle">Stylish comfort for the little ones</p>
+            
+            <div class="row">
+                <!-- Boys -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80" alt="Kids Jacket" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Boys Winter Jacket</h4>
+                            <p class="product-category">Boys Outerwear</p>
+                            <p class="product-price">₹12,499</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80" alt="Boys Shirt" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Boys Casual Shirt</h4>
+                            <p class="product-category">Boys Clothing</p>
+                            <p class="product-price">₹3,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80" alt="Boys Jeans" class="product-image">
+                            <span class="product-badge">SALE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Boys Denim Jeans</h4>
+                            <p class="product-category">Boys Clothing</p>
+                            <p class="product-price">₹4,999</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Girls -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=600&q=80" alt="Girls Dress" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Girls Party Dress</h4>
+                            <p class="product-category">Girls Formal</p>
+                            <p class="product-price">₹10,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80" alt="Girls Top" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Girls Designer Top</h4>
+                            <p class="product-category">Girls Clothing</p>
+                            <p class="product-price">₹3,499</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1549062572-544a64fb0c56?w=600&q=80" alt="Girls Skirt" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Girls Pleated Skirt</h4>
+                            <p class="product-category">Girls Clothing</p>
+                            <p class="product-price">₹4,499</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toddlers -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80" alt="Toddler Outfit" class="product-image">
+                            <span class="product-badge">TRENDING</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Toddler Romper</h4>
+                            <p class="product-category">Toddler Wear</p>
+                            <p class="product-price">₹2,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80" alt="Baby Outfit" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Baby Combo Set</h4>
+                            <p class="product-category">Toddler Wear</p>
+                            <p class="product-price">₹5,499</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessories -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1560015534-cee980ba7e13?w=600&q=80" alt="Kids Sneakers" class="product-image">
+                            <span class="product-badge">SALE</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Kids Sports Sneakers</h4>
+                            <p class="product-category">Kids Shoes</p>
+                            <p class="product-price">₹6,599</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=600&q=80" alt="Kids Backpack" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">School Backpack</h4>
+                            <p class="product-category">Kids Accessories</p>
+                            <p class="product-price">₹4,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1622513753901-c0d9b2e501dc?w=600&q=80" alt="Kids Cap" class="product-image">
+                            <span class="product-badge">NEW</span>
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Baseball Cap</h4>
+                            <p class="product-category">Kids Accessories</p>
+                            <p class="product-price">₹1,999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1514090458221-73548aaee9a8?w=600&q=80" alt="Kids Watch" class="product-image">
+                            <div class="product-overlay">
+                                <button class="overlay-btn"><i class="fas fa-heart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="overlay-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Digital Watch</h4>
+                            <p class="product-category">Kids Accessories</p>
+                            <p class="product-price">₹3,499</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Stay In Style</h2>
+                <p class="newsletter-text">Subscribe to our newsletter for exclusive offers and updates</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">RICHLAND</h4>
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        Elevating fashion standards with premium quality clothing and unmatched elegance.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#mens">Men's Collection</a></li>
+                        <li><a href="#womens">Women's Collection</a></li>
+                        <li><a href="#kids">Kids Collection</a></li>
+                        <li><a href="#accessories">Accessories</a></li>
+                        <li><a href="#sale">Sale Items</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary-gold); margin-right: 10px;"></i> 123 Fashion Street, NY</li>
+                        <li><i class="fas fa-phone" style="color: var(--primary-gold); margin-right: 10px;"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope" style="color: var(--primary-gold); margin-right: 10px;"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cda4a3aba28dbfa4aea5a1aca3a9e3aea2a0">[email&#160;protected]</a></li>
+                        <li><i class="fas fa-clock" style="color: var(--primary-gold); margin-right: 10px;"></i> Mon - Sat: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 RICHLAND. All Rights Reserved.</p>
+                <p style="margin-top: 1rem;">
+                    Developed by <span class="developer-info">Sai Charith</span> | Roll No: <span class="developer-info">241FJ01020</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Search Modal
+        const searchBtn = document.getElementById('searchBtn');
+        const searchModal = document.getElementById('searchModal');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+
+        searchBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            searchModal.classList.add('active');
+            setTimeout(() => searchInput.focus(), 300);
+        });
+
+        closeSearch.addEventListener('click', function() {
+            searchModal.classList.remove('active');
+        });
+
+        searchModal.addEventListener('click', function(e) {
+            if (e.target === searchModal) {
+                searchModal.classList.remove('active');
+            }
+        });
+
+        // Search tags functionality
+        document.querySelectorAll('.search-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                searchInput.value = this.textContent;
+            });
+        });
+
+        // Close search with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && searchModal.classList.contains('active')) {
+                searchModal.classList.remove('active');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // Scroll to top functionality
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert('Thank you for subscribing! We\'ll keep you updated at ' + email);
+            this.reset();
+        });
+
+        // Cart functionality
+        let cartCount = 0;
+        document.querySelectorAll('.overlay-btn').forEach((btn, index) => {
+            if (index % 3 === 1) { // Only cart buttons
+                btn.addEventListener('click', function() {
+                    cartCount++;
+                    document.querySelector('.cart-badge').textContent = cartCount;
+                    
+                    // Add animation
+                    const badge = document.querySelector('.cart-badge');
+                    badge.style.animation = 'pulse 0.3s ease';
+                    setTimeout(() => {
+                        badge.style.animation = '';
+                    }, 300);
+                });
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Active navigation link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+ 
